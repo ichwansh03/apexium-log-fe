@@ -1,6 +1,23 @@
 export interface MetadataDiffDto {
   previousBody: string;
   latestBody: string;
+  fromRevisionId?: number | null;
+  toRevisionId?: number | null;
+  fromChangedAt?: string | null;
+  toChangedAt?: string | null;
+}
+
+export interface MetadataHistoryEntry {
+  id: number;
+  sfdcId: string;
+  entityType: string;
+  revisionNo: number;
+  contentHash: string;
+  changedAt: string | null;
+  changedByName: string | null;
+  createdAt: string;
+  source: string;
+  apiVersion: number | null;
 }
 
 export interface UserSummaryDto {
@@ -75,6 +92,16 @@ export interface ApexTrigger {
   lastModifiedDate: string;
   numLinesCovered?: number;
   numLinesUncovered?: number;
+}
+
+export interface ApexPage {
+  sfdcId: string;
+  name: string;
+  apiVersion: number | null;
+  lastModifiedDate?: string | null;
+  lastModifiedByName?: string | null;
+  createdDate?: string | null;
+  createdByName?: string | null;
 }
 
 export interface DebugLevel {
