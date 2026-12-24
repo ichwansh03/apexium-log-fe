@@ -8,6 +8,7 @@ const ActiveVisualforce: React.FC = () => {
   const {
     pages,
     loading,
+    syncing,
     searchTerm,
     page,
     size,
@@ -68,7 +69,9 @@ const ActiveVisualforce: React.FC = () => {
             ))}
             {pages.length === 0 && (
               <tr>
-                <td colSpan={4} style={{ textAlign: 'center', padding: '20px' }}>No Visualforce pages found</td>
+                <td colSpan={4} style={{ textAlign: 'center', padding: '20px' }}>
+                  {syncing ? 'Syncing metadata from Salesforce...' : 'No Visualforce pages found'}
+                </td>
               </tr>
             )}
           </tbody>

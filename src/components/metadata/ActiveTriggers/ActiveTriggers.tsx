@@ -11,6 +11,7 @@ const ActiveTriggers: React.FC = () => {
   const {
     triggers,
     loading,
+    syncing,
     searchTerm,
     selectedTrigger,
     setSelectedTrigger,
@@ -104,7 +105,9 @@ const ActiveTriggers: React.FC = () => {
             ))}
             {triggers.length === 0 && (
               <tr>
-                <td colSpan={6} style={{ textAlign: 'center', padding: '20px' }}>No triggers found</td>
+                <td colSpan={6} style={{ textAlign: 'center', padding: '20px' }}>
+                  {syncing ? 'Syncing metadata from Salesforce...' : 'No triggers found'}
+                </td>
               </tr>
             )}
           </tbody>
