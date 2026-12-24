@@ -11,6 +11,7 @@ const ActiveClasses: React.FC = () => {
   const {
     classes,
     loading,
+    syncing,
     searchTerm,
     selectedClass,
     setSelectedClass,
@@ -104,7 +105,9 @@ const ActiveClasses: React.FC = () => {
             ))}
             {classes.length === 0 && (
               <tr>
-                <td colSpan={6} style={{ textAlign: 'center', padding: '20px' }}>No classes found</td>
+                <td colSpan={6} style={{ textAlign: 'center', padding: '20px' }}>
+                  {syncing ? 'Syncing metadata from Salesforce...' : 'No classes found'}
+                </td>
               </tr>
             )}
           </tbody>

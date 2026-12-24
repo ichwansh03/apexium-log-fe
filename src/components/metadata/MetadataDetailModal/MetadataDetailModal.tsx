@@ -2,26 +2,17 @@ import React, { useEffect, useState } from 'react';
 import './MetadataDetailModal.css';
 import LoadingSpinner from '../../common/LoadingSpinner/LoadingSpinner';
 import type { MetadataDetailDto } from '../../../types';
-import DiffViewer from '../../diff/DiffViewer/DiffViewer';
-
-interface MetadataDiffDto {
-  previousBody: string;
-  latestBody: string;
-}
 
 interface MetadataDetailModalProps {
   entityId: string;
   entityType: string;
   onClose: () => void;
-  initialShowDiff?: boolean;
 }
 
-const MetadataDetailModal: React.FC<MetadataDetailModalProps> = ({ entityId, entityType, onClose, initialShowDiff }) => {
+const MetadataDetailModal: React.FC<MetadataDetailModalProps> = ({ entityId, entityType, onClose }) => {
   const [detail, setDetail] = useState<MetadataDetailDto | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [diff, setDiff] = useState<MetadataDiffDto | null>(null);
-  const [showDiff] = useState(initialShowDiff || false);
 
   useEffect(() => {
     const fetchDetail = async () => {
@@ -31,26 +22,6 @@ const MetadataDetailModal: React.FC<MetadataDetailModalProps> = ({ entityId, ent
         if (!response.ok) throw new Error('Failed to fetch metadata details');
         const data = await response.json();
         setDetail(data);
-
-        if (initialShowDiff) {
-          try {
-            // Fetch history list to get latest history ID
-            const historyResponse = await fetch(`/api/sfdc/metadata/history/${entityType}/${entityId}`);
-            if (!historyResponse.ok) throw new Error('Failed to fetch history');
-            const historyData = await historyResponse.json();
-
-            if (historyData && historyData.length > 0) {
-              const latestHistoryId = historyData[0].id;
-              const diffResponse = await fetch(`/api/sfdc/metadata/history/${entityType}/${entityId}/diff?historyId=${latestHistoryId}`);
-              if (!diffResponse.ok) throw new Error('Failed to fetch diff');
-              const compareData = await diffResponse.json();
-              setDiff(compareData);
-            }
-          } catch (compareErr) {
-            console.error(compareErr);
-            setError(compareErr instanceof Error ? compareErr.message : 'Failed to fetch comparison');
-          }
-        }
       } catch (err) {
         setError(err instanceof Error ? err.message : 'An error occurred');
       } finally {
@@ -59,7 +30,7 @@ const MetadataDetailModal: React.FC<MetadataDetailModalProps> = ({ entityId, ent
     };
 
     fetchDetail();
-  }, [entityId, entityType, initialShowDiff]);
+  }, [entityId, entityType]);
 
   return (
     <div className="modal-overlay" onClick={onClose}>
@@ -76,11 +47,7 @@ const MetadataDetailModal: React.FC<MetadataDetailModalProps> = ({ entityId, ent
           {error && (
             <div className="error-message">{error}</div>
           )}
-          {showDiff && diff ? (
-            <div className="detail-container">
-                <DiffViewer oldValue={diff.previousBody} newValue={diff.latestBody} />
-            </div>
-          ) : detail && (
+          {detail && (
             <div className="detail-container">
               <div className="detail-grid">
                 <div className="detail-item">
