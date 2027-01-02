@@ -73,11 +73,6 @@
 .col-meta-actions { width: 230px; }
 .col-meta-sobject { width: 200px; }
 
-/* Debug Level Table Columns */
-.col-dl-name { width: 180px; }
-.col-dl-label { width: 180px; }
-.col-dl-level { width: 100px; }
-
 /* Trace Manager Columns */
 .col-trace-entity { width: 180px; }
 .col-trace-status { width: 120px; }

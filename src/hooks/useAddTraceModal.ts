@@ -1,5 +1,4 @@
-import { useState, useEffect } from 'react';
-import type { DebugLevel as DebugLevelType } from '../types';
+import { useState } from 'react';
 
 interface UseAddTraceModalProps {
   entityId: string;
@@ -9,35 +8,12 @@ interface UseAddTraceModalProps {
 }
 
 export const useAddTraceModal = ({ entityId, entityName, entityType, onClose }: UseAddTraceModalProps) => {
-  const [debugLevel, setDebugLevel] = useState('SFDC_DevConsole');
-  const [availableLevels, setAvailableLevels] = useState<DebugLevelType[]>([]);
-  const [loadingLevels, setLoadingLevels] = useState(true);
   const [durationMode, setDurationMode] = useState<'24h' | 'custom'>('24h');
   const [customDays, setCustomDays] = useState('0');
   const [customHours, setCustomHours] = useState('1');
   const [customMinutes, setCustomMinutes] = useState('0');
   const [submitting, setSubmitting] = useState(false);
   const [message, setMessage] = useState<{ text: string; type: 'success' | 'error' } | null>(null);
-
-  useEffect(() => {
-    const fetchDebugLevels = async () => {
-      try {
-        const response = await fetch('/api/sfdc/debug-levels/db');
-        if (response.ok) {
-          const data = await response.json();
-          setAvailableLevels(data);
-          if (data.length > 0 && !data.some((l: DebugLevelType) => l.developerName === 'SFDC_DevConsole')) {
-            setDebugLevel(data[0].developerName);
-          }
-        }
-      } catch (err) {
-        console.error('Failed to fetch debug levels:', err);
-      } finally {
-        setLoadingLevels(false);
-      }
-    };
-    fetchDebugLevels();
-  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -62,7 +38,7 @@ export const useAddTraceModal = ({ entityId, entityName, entityType, onClose }: 
         body: JSON.stringify({
           tracedEntityId: entityId,
           tracedEntityName: entityName,
-          debugLevelName: debugLevel,
+          debugLevelName: 'SFDC_DevConsole',
           durationMinutes: totalMinutes,
           entityType: entityType,
         }),
@@ -82,10 +58,6 @@ export const useAddTraceModal = ({ entityId, entityName, entityType, onClose }: 
   };
 
   return {
-    debugLevel,
-    setDebugLevel,
-    availableLevels,
-    loadingLevels,
     durationMode,
     setDurationMode,
     customDays,
