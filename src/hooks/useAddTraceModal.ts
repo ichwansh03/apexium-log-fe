@@ -22,7 +22,7 @@ export const useAddTraceModal = ({ entityId, entityName, entityType, onClose }: 
   useEffect(() => {
     const fetchDebugLevels = async () => {
       try {
-        const response = await fetch('/api/sfdc/metadata/debug-levels/db');
+        const response = await fetch('/api/sfdc/debug-levels/db');
         if (response.ok) {
           const data = await response.json();
           setAvailableLevels(data);
@@ -56,7 +56,7 @@ export const useAddTraceModal = ({ entityId, entityName, entityType, onClose }: 
     }
 
     try {
-      const response = await fetch('/api/sfdc/logs/trace-jobs', {
+      const response = await fetch('/api/sfdc/trace-jobs', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
