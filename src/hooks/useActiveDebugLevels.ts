@@ -11,7 +11,7 @@ export const useActiveDebugLevels = () => {
   const fetchLevels = useCallback(async () => {
     setLoading(true);
     try {
-      let url = `/api/sfdc/metadata/debug-levels/db?page=${page}&size=${size}`;
+      let url = `/api/sfdc/debug-levels/db?page=${page}&size=${size}`;
       if (searchTerm) {
         url += `&name=${encodeURIComponent(searchTerm)}`;
       }

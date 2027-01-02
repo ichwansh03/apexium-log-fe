@@ -30,9 +30,9 @@ export const useTraceManagement = () => {
     setError(null);
     try {
       const [tracesRes, jobsRes, allFlagsRes] = await Promise.all([
-        fetch('/api/sfdc/logs/trace-flags'),
-        fetch('/api/sfdc/logs/trace-jobs'),
-        fetch('/api/sfdc/logs/trace-flags/all')
+        fetch('/api/sfdc/trace-flags'),
+        fetch('/api/sfdc/trace-jobs'),
+        fetch('/api/sfdc/trace-flags/all')
       ]);
 
       if (!tracesRes.ok || !jobsRes.ok) throw new Error('Failed to fetch trace data');
@@ -66,7 +66,7 @@ export const useTraceManagement = () => {
     if (!window.confirm('Are you sure you want to remove this active trace flag?')) return;
     
     try {
-      const response = await fetch(`/api/sfdc/logs/trace-flags/${id}`, { method: 'DELETE' });
+      const response = await fetch(`/api/sfdc/trace-flags/${id}`, { method: 'DELETE' });
       if (response.ok) {
         await fetchData();
       } else {
@@ -82,7 +82,7 @@ export const useTraceManagement = () => {
     if (!window.confirm('Are you sure you want to delete this trace job?')) return;
     
     try {
-      const response = await fetch(`/api/sfdc/logs/trace-jobs/${id}`, { method: 'DELETE' });
+      const response = await fetch(`/api/sfdc/trace-jobs/${id}`, { method: 'DELETE' });
       if (response.ok) {
         await fetchData();
       } else {
@@ -97,7 +97,7 @@ export const useTraceManagement = () => {
   const handleAdoptTrace = async (traceFlag: TraceFlagDto) => {
     setAdoptingId(traceFlag.Id);
     try {
-      const response = await fetch('/api/sfdc/logs/trace-jobs/adopt', {
+      const response = await fetch('/api/sfdc/trace-jobs/adopt', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(traceFlag),
