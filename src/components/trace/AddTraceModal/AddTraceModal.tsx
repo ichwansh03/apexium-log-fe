@@ -1,6 +1,5 @@
 import React from 'react';
 import './AddTraceModal.css';
-import LoadingSpinner from '../../common/LoadingSpinner/LoadingSpinner';
 import { useAddTraceModal } from '../../../hooks/useAddTraceModal';
 
 interface AddTraceModalProps {
@@ -12,10 +11,6 @@ interface AddTraceModalProps {
 
 const AddTraceModal: React.FC<AddTraceModalProps> = ({ entityId, entityName, entityType, onClose }) => {
   const {
-    debugLevel,
-    setDebugLevel,
-    availableLevels,
-    loadingLevels,
     durationMode,
     setDurationMode,
     customDays,
@@ -41,31 +36,6 @@ const AddTraceModal: React.FC<AddTraceModalProps> = ({ entityId, entityName, ent
           <p className="entity-info">Target: <strong>{entityType}</strong></p>
           
           <div className="form-row">
-            <div className="form-group">
-              <label>Debug Level</label>
-              {loadingLevels ? (
-                <LoadingSpinner type="inline" message="Loading..." />
-              ) : (
-                <select 
-                  value={debugLevel} 
-                  onChange={(e) => setDebugLevel(e.target.value)}
-                  className="form-select"
-                >
-                  {availableLevels.map(level => (
-                    <option key={level.sfdcId} value={level.developerName}>
-                      {level.developerName}
-                    </option>
-                  ))}
-                  {availableLevels.length === 0 && (
-                    <>
-                      <option value="SFDC_DevConsole">SFDC_DevConsole</option>
-                      <option value="SFDC_LogLevel">SFDC_LogLevel</option>
-                    </>
-                  )}
-                </select>
-              )}
-            </div>
-
             <div className="form-group">
               <label>Duration Mode</label>
               <div className="mode-toggle">

@@ -6,7 +6,6 @@ import logsIcon from '../../../assets/clue.png';
 import traceIcon from '../../../assets/track.png';
 import usersIcon from '../../../assets/user.png';
 import metadataIcon from '../../../assets/programming.png';
-import debugLevelsIcon from '../../../assets/cogwheel.png';
 
 const Sidebar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(true);
@@ -84,13 +83,6 @@ const Sidebar: React.FC = () => {
             </div>
           )}
         </div>
-
-        <NavLink to="/debug-levels" className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`} title="Debug Levels">
-          <span className="icon">
-            <img src={debugLevelsIcon} alt="Debug Levels" className="sidebar-custom-icon" />
-          </span>
-          {isOpen && <span className="label">Debug Levels</span>}
-        </NavLink>
       </nav>
     </aside>
   );

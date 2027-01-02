@@ -104,20 +104,6 @@ export interface ApexPage {
   createdByName?: string | null;
 }
 
-export interface DebugLevel {
-  sfdcId: string;
-  developerName: string;
-  masterLabel: string;
-  apexCode: string;
-  apexProfiling: string;
-  callout: string;
-  database: string;
-  system: string;
-  validation: string;
-  visualforce: string;
-  workflow: string;
-}
-
 export interface ApexCodeCoverageDto {
   apexClassOrTriggerId: string;
   numLinesCovered: number;
